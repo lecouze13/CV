@@ -27,7 +27,6 @@ export class AppComponent {
     title: 'Ingénieur informatique',
     age: 25,
     location: 'Marseille, France',
-    // phone: '06 87 60 12 73',
     email: 'lorenzogeano.pro@gmail.com',
     photo: 'assets/photo.jpg'
   };
