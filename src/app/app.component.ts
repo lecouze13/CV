@@ -123,6 +123,15 @@ export class AppComponent {
       icon: '🧮'
     },
     {
+      title: 'Potager du mois : calendrier des semis',
+      company: 'Projet personnel',
+      period: 'Octobre 2026 - Présent',
+      description: "Site gratuit qui indique quoi semer, planter et récolter chaque mois selon le climat : calendrier pour quatre zones climatiques et douze mois (48 pages), plus de 50 fiches de légumes et une vingtaine de fiches d'arbres fruitiers, planificateur de planches de potager, tutoriels de semis. Les dates de chaque zone se déduisent d'un calendrier de référence par des règles de décalage testées, et les fiches citent leurs sources. Pages 100 % statiques, sitemap régénéré à chaque build avec la date de dernière modification de chaque page, build qui échoue si une page indexable manque au sitemap.",
+      technologies: 'Astro, TypeScript, Tailwind CSS, Vitest, Cloudflare Workers, SEO technique',
+      link: 'https://quoisemer.fr',
+      icon: '🌱'
+    },
+    {
       title: "Application de Partage de Recettes",
       company: 'Projet personnel',
       period: '2024',
