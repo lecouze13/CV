@@ -1,165 +1,238 @@
 import { Component } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { ICONES } from './icones';
+import { LOGOS } from './logos';
 
-interface CvEntry {
-  title: string;
-  company: string;
-  period: string;
+interface Experience {
+  poste: string;
+  organisation: string;
+  periode: string;
   description: string;
-  technologies: string;
-  icon: string;
-  link?: string;
+  /** Technologies ou méthodes, affichées en pastilles. */
+  technologies: string[];
+}
+
+interface Projet extends Experience {
+  lien?: string;
+  libelleLien?: string;
+}
+
+interface Logiciel {
+  nom: string;
+  /** Clé dans logos.ts ; sans clé (ou sans logo dans simple-icons), un monogramme est affiché. */
+  logo?: string;
+  /** Les initiales du monogramme quand il n'y a pas de logo. */
+  monogramme?: string;
 }
 
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [CommonModule],
   templateUrl: './app.component.html',
   styleUrl: './app.component.scss'
 })
 export class AppComponent {
-  title = 'Lorenzo GEANO - CV';
+  readonly icones = ICONES;
+  readonly logos = LOGOS;
 
-  // Informations personnelles
-  personalInfo = {
-    name: 'Lorenzo GEANO',
-    title: 'Ingénieur informatique',
-    age: 25,
-    location: 'Marseille, France',
+  identite = {
+    nom: 'Lorenzo GEANO',
+    titre: 'Ingénieur informatique',
+    sousTitre: 'Conception logicielle et développement web full-stack',
+    lieu: 'Marseille, France',
     email: 'lorenzogeano.pro@gmail.com',
-    photo: 'assets/photo.jpg'
+    initiales: 'LG'
   };
 
-  // Formation
-  education = [
+  liens = [
+    { libelle: 'LinkedIn', url: 'https://www.linkedin.com/in/lorenzo-g-45b1a3211/', icone: 'lien' },
+    { libelle: 'GitHub', url: 'https://github.com/lecouze13', logo: 'github' }
+  ];
+
+  profil =
+    "Ingénieur informatique diplômé de Polytech Luminy, je conçois des logiciels et des applications web de bout en bout, des interfaces à la base de données. " +
+    "J'exerce en équipe agile avec Scrum sur des projets aéronautiques et je conçois, développe et exploite en parallèle plusieurs sites web publics, " +
+    "avec un soin particulier pour la fiabilité des calculs, les tests automatisés et le référencement naturel.";
+
+  certifications = [
+    { titre: 'Scrum Fundamentals Certified (SFC™)', organisme: 'SCRUMstudy', date: 'Octobre 2026', identifiant: '1204107' }
+  ];
+
+  langues = [
+    { nom: 'Anglais', niveau: 'C1', detail: 'TOEIC : 905 / 990' },
+    { nom: 'Espagnol', niveau: 'A2', detail: '' },
+    { nom: 'Italien', niveau: 'A2', detail: '' }
+  ];
+
+  interets = [
+    { nom: 'Sport', icone: 'sport' },
+    { nom: 'Nutrition', icone: 'nutrition' },
+    { nom: 'Cuisine', icone: 'cuisine' },
+    { nom: 'Potager nourricier', icone: 'potager' },
+    { nom: 'Lecture', icone: 'lecture' }
+  ];
+
+  qualites = ['Patience', 'Calme', 'Rationnel'];
+
+  /** Tous les logiciels, rangés par famille. La clé `logo` renvoie à logos.ts (généré par scripts/generer-logos.mjs). */
+  logiciels: { titre: string; items: Logiciel[] }[] = [
     {
-      degree: "Ecole d'ingénieur",
-      school: 'Polytech Luminy',
-      location: 'Marseille',
-      period: 'Septembre 2021 - Septembre 2024',
-      icon: '🎓'
+      titre: 'Langages',
+      items: [
+        { nom: 'TypeScript', logo: 'typescript' },
+        { nom: 'JavaScript', logo: 'javascript' },
+        { nom: 'Java', logo: 'java' },
+        { nom: 'PHP', logo: 'php' },
+        { nom: 'HTML', logo: 'html' },
+        { nom: 'CSS', logo: 'css' }
+      ]
     },
     {
-      degree: 'DUT GEII',
-      school: 'IUT St Jérôme',
-      location: 'Marseille, 13013',
-      period: 'Septembre 2018 - Septembre 2020',
-      icon: '📚'
+      titre: 'Front-end',
+      items: [
+        { nom: 'Angular', logo: 'angular' },
+        { nom: 'React', logo: 'react' },
+        { nom: 'Vue.js', logo: 'vue' },
+        { nom: 'Quasar', logo: 'quasar' },
+        { nom: 'Astro', logo: 'astro' },
+        { nom: 'Preact', logo: 'preact' },
+        { nom: 'Tailwind CSS', logo: 'tailwind' },
+        { nom: 'PrimeNG', logo: 'primeng' },
+        { nom: 'Chart.js', logo: 'chartjs' },
+        { nom: 'jQuery', logo: 'jquery' },
+        { nom: 'Electron', logo: 'electron' }
+      ]
+    },
+    {
+      titre: 'Back-end',
+      items: [
+        { nom: 'Spring Boot', logo: 'spring' },
+        { nom: 'Node.js', logo: 'node' },
+        { nom: 'Express', logo: 'express' },
+        { nom: 'Django', logo: 'django' },
+        { nom: 'JWT', logo: 'jwt' },
+        { nom: 'API Gemini', logo: 'gemini' }
+      ]
+    },
+    {
+      titre: 'Bases de données',
+      items: [
+        { nom: 'MySQL', logo: 'mysql' },
+        { nom: 'MongoDB', logo: 'mongodb' },
+        { nom: 'SQL Server', monogramme: 'SQL' }
+      ]
+    },
+    {
+      titre: 'Tests, outils et déploiement',
+      items: [
+        { nom: 'Git', logo: 'git' },
+        { nom: 'GitHub', logo: 'github' },
+        { nom: 'Cloudflare', logo: 'cloudflare' },
+        { nom: 'Vitest', logo: 'vitest' },
+        { nom: 'Playwright', monogramme: 'Pw' },
+        { nom: 'Jasmine', logo: 'jasmine' },
+        { nom: 'Karma', monogramme: 'Ka' },
+        { nom: 'Search Console', logo: 'searchconsole' },
+        { nom: 'Apps Script', logo: 'appsscript' }
+      ]
     }
   ];
 
-  // Compétences
-  skills = {
-    frontend: ['JavaScript', 'TypeScript', 'React', 'Angular', 'Vue', 'Quasar', 'Astro', 'Preact', 'Tailwind CSS', 'AppScript', 'GoogleScript', 'Electron'],
-    backend: ['Django', 'Node.js (Express)', 'PHP', 'Spring'],
-    database: ['MySQL', 'MongoDB', 'SQL Server'],
-    software: ['Java'],
-  };
-
-  // Expériences
-  experiences: CvEntry[] = [
+  experiences: Experience[] = [
     {
-      title: 'Ingénieur conception logiciel',
-      company: 'SCALIAN',
-      period: 'Octobre 2024 - Présent',
-      description: "Conception et développement de solutions logicielles pour les projets Airbus Hélicoptères. Participation à l'analyse des besoins, à la conception d'architectures logicielles et à l'implémentation de solutions techniques robustes pour le secteur aéronautique. Travail en équipe agile avec méthodologies Scrum.",
-      technologies: 'Stack technique adaptée aux projets Airbus Hélicoptères',
-      icon: '💼'
+      poste: 'Ingénieur conception logiciel',
+      organisation: 'SCALIAN',
+      periode: 'Octobre 2024 - Présent',
+      description:
+        "Conception et développement de solutions logicielles pour les projets Airbus Hélicoptères : analyse des besoins, conception d'architectures logicielles et implémentation de solutions techniques robustes pour le secteur aéronautique, en équipe agile avec Scrum.",
+      technologies: ['Scrum', 'Équipe agile']
     },
     {
-      title: 'Stage ingénieur développement logiciels',
-      company: 'Airbus Hélicoptères',
-      period: 'Février 2024 - Août 2024',
-      description: "Développement d'une application web full-stack pour la visualisation et l'analyse des paramètres de vol mesurés pour chaque hélicoptère. Mise en place d'une interface intuitive permettant aux ingénieurs de suivre en temps réel les performances des appareils. Intégration de dashboards interactifs avec graphiques dynamiques pour faciliter la prise de décision.",
-      technologies: 'Vue.js, Node.js, Quasar Framework, SQL Server',
-      icon: '🚁'
+      poste: 'Stage ingénieur développement logiciels',
+      organisation: 'Airbus Hélicoptères',
+      periode: 'Février 2024 - Août 2024',
+      description:
+        "Application web full-stack de visualisation et d'analyse des paramètres de vol mesurés pour chaque hélicoptère : interface permettant aux ingénieurs de suivre les performances des appareils, avec des tableaux de bord interactifs et des graphiques dynamiques pour faciliter la décision.",
+      technologies: ['Vue.js', 'Node.js', 'Quasar', 'SQL Server']
     },
     {
-      title: 'Stage assistant ingénieur',
-      company: 'CNRS (Centre National de la Recherche Scientifique)',
-      period: 'Juin 2023 - Août 2023',
-      description: "Développement d'une plateforme web dédiée à la visualisation de l'évolution historique des bâtiments patrimoniaux français. Création d'interfaces interactives permettant aux chercheurs de consulter et comparer les transformations architecturales au fil du temps. Intégration de données historiques et de cartographies dynamiques.",
-      technologies: 'JavaScript, PHP, jQuery, HTML/CSS',
-      icon: '🏛️'
+      poste: 'Stage assistant ingénieur',
+      organisation: 'CNRS',
+      periode: 'Juin 2023 - Août 2023',
+      description:
+        "Plateforme web de visualisation de l'évolution historique des bâtiments patrimoniaux français : interfaces interactives permettant aux chercheurs de consulter et comparer les transformations architecturales, avec intégration de données historiques et de cartographies dynamiques.",
+      technologies: ['JavaScript', 'PHP', 'jQuery', 'HTML / CSS']
     },
     {
-      title: 'Equipier Polyvalent',
-      company: 'McDonalds',
-      period: 'Février 2022 - Août 2022',
-      description: 'Service client en restauration rapide. Gestion des commandes, préparation, travail en équipe dans un environnement dynamique.',
-      technologies: '',
-      icon: '🍔'
+      poste: 'Équipier polyvalent',
+      organisation: 'McDonald’s',
+      periode: 'Février 2022 - Août 2022',
+      description: 'Service client en restauration rapide : prise de commandes, préparation, travail en équipe dans un environnement dynamique.',
+      technologies: []
     }
   ];
 
-  // Projets personnels
-  projects: CvEntry[] = [
+  projets: Projet[] = [
     {
-      title: 'SimulateurFinance',
-      company: 'Projet personnel',
-      period: 'Novembre 2024 - Présent',
-      description: "Site de plus de 200 simulateurs et calculateurs gratuits (prêt immobilier, impôts, salaire brut/net, aides sociales, frais de notaire, auto, santé...) fondés sur les barèmes officiels. Application Angular rendue côté serveur (SSR) avec plus de 1 000 pages prérendues pour le référencement naturel, tests unitaires lancés à chaque build, audits de fiabilité des formules et des taux, export des résultats. Plusieurs centaines de clics par jour depuis Google (Search Console, septembre 2026).",
-      technologies: 'Angular 18 (SSR, prérendu), TypeScript, PrimeNG, Chart.js, Karma/Jasmine, Cloudflare Workers, Google Search Console',
-      link: 'https://simulateurfinance.fr',
-      icon: '💰'
+      poste: 'SimulateurFinance',
+      organisation: 'Projet personnel',
+      periode: 'Novembre 2024 - Présent',
+      description:
+        "Plus de 200 simulateurs et calculateurs gratuits (prêt immobilier, impôts, salaire brut/net, aides sociales, frais de notaire, auto, santé...) fondés sur les barèmes officiels. Application Angular rendue côté serveur (SSR) avec plus de 2 000 pages prérendues pour le référencement naturel, tests unitaires à chaque build, taux et barèmes lus depuis une source unique et testée, export des résultats. Plusieurs centaines de clics par jour depuis Google (Search Console, septembre 2026).",
+      technologies: ['Angular 18 (SSR)', 'TypeScript', 'PrimeNG', 'Chart.js', 'Karma / Jasmine', 'Cloudflare Workers'],
+      lien: 'https://simulateurfinance.fr',
+      libelleLien: 'simulateurfinance.fr'
     },
     {
-      title: 'Mnemoz - Quiz de culture générale',
-      company: 'Projet personnel',
-      period: 'Septembre 2026 - Présent',
-      description: "Plateforme de QCM de culture générale en quatre langues (français, anglais, italien, espagnol) : plus de 1 000 pages de quiz organisées par thèmes, scores, historique et classements, comptes avec authentification JWT, création manuelle ou génération de quiz par IA (Gemini) relue par l'auteur avant publication, filtre anti-injures côté serveur. Pages publiques rendues côté serveur avec SEO complet (hreflang, JSON-LD, sitemap généré par l'API).",
-      technologies: 'Angular 22 (SSR), Spring Boot 3.5, MySQL, JWT Security, Gemini AI API',
-      link: 'https://mnemoz.com',
-      icon: '🧠'
+      poste: 'Mnemoz : apprendre et retenir sa culture générale',
+      organisation: 'Projet personnel',
+      periode: 'Septembre 2026 - Présent',
+      description:
+        "Plateforme de culture générale en quatre langues (français, anglais, italien, espagnol) : plus de 1 000 quiz classés par thèmes, mini-cours, fiches pays, jeux de géographie, révision espacée, classements, parties en direct et duels. Comptes avec authentification JWT, génération de quiz par IA (Gemini) relue avant publication, filtre anti-injures côté serveur. Pages publiques rendues côté serveur, avec référencement complet (hreflang, JSON-LD, sitemap généré par l'API).",
+      technologies: ['Angular 22 (SSR)', 'Spring Boot 3.5', 'MySQL', 'JWT', 'API Gemini', 'WebSocket'],
+      lien: 'https://mnemoz.com',
+      libelleLien: 'mnemoz.com'
     },
     {
-      title: 'Calculer de tête',
-      company: 'Projet personnel',
-      period: 'Octobre 2026 - Présent',
-      description: "Site gratuit d'entraînement au calcul mental pour tous les âges : jeu chronométré (additions, soustractions, multiplications, divisions sur six niveaux), mode équations jusqu'à la Terminale (20 familles), test de niveau, 16 fiches d'astuces, plan de progression et fiches d'exercices imprimables avec corrigé. Pages 100 % statiques, thème clair/sombre piloté par variables CSS, progression gardée dans le navigateur sans inscription. Moteur de génération couvert par plus de 500 tests unitaires et par des tests de bout en bout. En cours de finalisation avant mise en ligne.",
-      technologies: 'Astro, Preact, TypeScript, Tailwind CSS, Vitest, Playwright, Cloudflare',
-      link: 'https://calculerdetete.fr',
-      icon: '🧮'
+      poste: 'Calculer de tête : entraînement au calcul mental',
+      organisation: 'Projet personnel',
+      periode: 'Octobre 2026 - Présent',
+      description:
+        "Site gratuit d'entraînement au calcul mental, du CP à la Terminale : jeu chronométré, équations, 94 astuces expliquées, test de niveau avec notes de type Elo, défi du jour, jeux de mémoire, mode classe et fiches imprimables avec corrigé. Pages statiques, application installable utilisable hors ligne, progression gardée dans le navigateur sans inscription. Moteur de génération couvert par plus de 2 900 tests unitaires et par des tests de bout en bout.",
+      technologies: ['Astro', 'Preact', 'TypeScript', 'Tailwind CSS', 'Vitest', 'Playwright', 'Cloudflare'],
+      lien: 'https://calculerdetete.fr',
+      libelleLien: 'calculerdetete.fr'
     },
     {
-      title: 'Potager du mois : calendrier des semis',
-      company: 'Projet personnel',
-      period: 'Octobre 2026 - Présent',
-      description: "Site gratuit qui indique quoi semer, planter et récolter chaque mois selon le climat : calendrier pour quatre zones climatiques et douze mois (48 pages), plus de 50 fiches de légumes et une vingtaine de fiches d'arbres fruitiers, planificateur de planches de potager, tutoriels de semis. Les dates de chaque zone se déduisent d'un calendrier de référence par des règles de décalage testées, et les fiches citent leurs sources. Pages 100 % statiques, sitemap régénéré à chaque build avec la date de dernière modification de chaque page, build qui échoue si une page indexable manque au sitemap.",
-      technologies: 'Astro, TypeScript, Tailwind CSS, Vitest, Cloudflare Workers, SEO technique',
-      link: 'https://quoisemer.fr',
-      icon: '🌱'
+      poste: 'Potager du mois : calendrier des semis',
+      organisation: 'Projet personnel',
+      periode: 'Octobre 2026 - Présent',
+      description:
+        "Site gratuit qui indique quoi semer, planter et récolter chaque mois selon quatre zones climatiques : plus de 300 pages, une soixantaine de fiches de légumes, une vingtaine de fiches d'arbres fruitiers, des tutoriels, un planificateur de planches. Les dates de chaque zone se déduisent d'un calendrier de référence par des règles de décalage testées ; les fiches citent leurs sources. Sitemap régénéré à chaque build avec la date de dernière modification de chaque page, build qui échoue si une page indexable manque.",
+      technologies: ['Astro', 'TypeScript', 'Tailwind CSS', 'Vitest', 'Cloudflare Workers', 'SEO technique'],
+      lien: 'https://quoisemer.fr',
+      libelleLien: 'quoisemer.fr'
     },
     {
-      title: "Application de Partage de Recettes",
-      company: 'Projet personnel',
-      period: '2024',
-      description: "Plateforme complète de partage de recettes de cuisine avec fonctionnalités avancées : système de recommandations personnalisées basé sur l'IA (analyse des notes et favoris), recherche intelligente de recettes par critères (ingrédients, régime alimentaire, pays d'origine) utilisant l'API Gemini AI, gestion des utilisateurs avec authentification JWT, système de notation et favoris. Interface moderne et responsive.",
-      technologies: 'Angular, Spring Boot, MySQL, JWT Security, Gemini AI API',
-      icon: '🍳'
+      poste: 'Application de partage de recettes',
+      organisation: 'Projet personnel',
+      periode: '2024',
+      description:
+        "Plateforme de partage de recettes de cuisine : recommandations personnalisées par IA (analyse des notes et des favoris), recherche intelligente par critères (ingrédients, régime alimentaire, pays d'origine) avec l'API Gemini, authentification JWT, notes et favoris. Interface responsive.",
+      technologies: ['Angular', 'Spring Boot', 'MySQL', 'JWT', 'API Gemini'],
+      lien: 'https://github.com/lecouze13/Recette',
+      libelleLien: 'Code source sur GitHub'
     }
   ];
 
-  // Langues
-  languages = [
-    { name: 'Anglais', level: 'C1', detail: 'TOEIC: 905/990' },
-    { name: 'Espagnol', level: 'A2', detail: '' },
-    { name: 'Italien', level: 'A2', detail: '' }
+  formations = [
+    { diplome: "École d'ingénieur", etablissement: 'Polytech Luminy, Marseille', periode: 'Septembre 2021 - Septembre 2024' },
+    { diplome: 'DUT GEII', etablissement: 'IUT Saint-Jérôme, Marseille', periode: 'Septembre 2018 - Septembre 2020' }
   ];
 
-  // Centres d'intérêt
-  interests = [
-    { name: 'Sport', icon: '⚽' },
-    { name: 'Nutrition', icon: '🥗' },
-    { name: 'Cuisine', icon: '👨‍🍳' },
-    { name: 'Potager nourricier', icon: '🌱' },
-    { name: 'Lecture', icon: '📚' }
-  ];
+  readonly annee = new Date().getFullYear();
 
-  // Qualités
-  qualities = ['Patience', 'Calme', 'Rationnel'];
-
-  // Projets en ligne, liés dans le pied de page (vrais liens <a>, suivis par les moteurs de recherche)
-  projectLinks = this.projects.filter(project => project.link);
+  /** Ouvre la fenêtre d'impression : « Enregistrer au format PDF » donne le CV en PDF, mis en page pour une feuille A4 (voir @media print). */
+  imprimer(): void {
+    window.print();
+  }
 }

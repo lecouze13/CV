@@ -1,215 +1,217 @@
-<div class="cv-container">
-  <!-- Header avec fond lavande -->
-  <header class="cv-header">
-    <div class="header-content">
-      <div class="profile-section">
-        <div class="profile-image">
-          <div class="image-placeholder">LG</div>
-        </div>
-        <div class="profile-info">
-          <h1 class="name">{{ personalInfo.name }}</h1>
-          <h2 class="job-title">{{ personalInfo.title }}</h2>
-          <div class="qualities">
-            <span *ngFor="let quality of qualities" class="quality-badge">{{ quality }}</span>
-          </div>
-        </div>
-      </div>
+<a class="lien-evitement" href="#contenu">Aller au contenu</a>
 
-      <div class="contact-info">
-        <div class="contact-item">
-          <span class="icon">📍</span>
-          <span>{{ personalInfo.location }}</span>
-        </div>
-        <!-- <div class="contact-item">
-          <span class="icon">📞</span>
-          <span>{{ personalInfo.phone }}</span>
-        </div> -->
-        <div class="contact-item">
-          <span class="icon">✉️</span>
-          <span>{{ personalInfo.email }}</span>
-        </div>
-        <div class="contact-item">
-          <span class="icon">🎂</span>
-          <span>{{ personalInfo.age }} ans</span>
-        </div>
+<div class="page">
+  <header class="entete">
+    <div class="identite">
+      <div class="monogramme" aria-hidden="true">{{ identite.initiales }}</div>
+      <div>
+        <h1>{{ identite.nom }}</h1>
+        <p class="titre">{{ identite.titre }}</p>
+        <p class="sous-titre">{{ identite.sousTitre }}</p>
       </div>
     </div>
+
+    <ul class="contacts" aria-label="Contact">
+      <li>
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          @for (d of icones['pin']; track d) { <path [attr.d]="d" /> }
+        </svg>
+        <span>{{ identite.lieu }}</span>
+      </li>
+      <li>
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          @for (d of icones['mail']; track d) { <path [attr.d]="d" /> }
+        </svg>
+        <a [href]="'mailto:' + identite.email">{{ identite.email }}</a>
+      </li>
+      @for (lien of liens; track lien.url) {
+        <li>
+          @if (lien.logo) {
+            <svg class="ico ico-plein" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path [attr.d]="logos[lien.logo].chemin" /></svg>
+          } @else {
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              @for (d of icones[lien.icone!]; track d) { <path [attr.d]="d" /> }
+            </svg>
+          }
+          <a [href]="lien.url" target="_blank" rel="noopener noreferrer me">{{ lien.libelle }}</a>
+        </li>
+      }
+    </ul>
+
+    <button type="button" class="bouton-pdf" (click)="imprimer()">
+      <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        @for (d of icones['imprimante']; track d) { <path [attr.d]="d" /> }
+      </svg>
+      Télécharger en PDF
+    </button>
   </header>
 
-  <!-- Corps du CV -->
-  <main class="cv-body">
-    <div class="cv-grid">
+  <div class="grille">
+    <aside class="colonne-laterale" aria-label="Informations complémentaires">
+      <section class="bloc">
+        <h2 class="titre-bloc">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false">@for (d of icones['medaille']; track d) { <path [attr.d]="d" /> }</svg>
+          Certification
+        </h2>
+        @for (c of certifications; track c.identifiant) {
+          <div class="certification">
+            <p class="certification-titre">{{ c.titre }}</p>
+            <p class="discret">{{ c.organisme }} · {{ c.date }}</p>
+            <p class="discret">Identifiant {{ c.identifiant }}</p>
+          </div>
+        }
+      </section>
 
-      <!-- Colonne gauche -->
-      <aside class="sidebar">
+      <section class="bloc">
+        <h2 class="titre-bloc">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false">@for (d of icones['globe']; track d) { <path [attr.d]="d" /> }</svg>
+          Langues
+        </h2>
+        <ul class="langues">
+          @for (l of langues; track l.nom) {
+            <li>
+              <span class="langue-nom">{{ l.nom }}</span>
+              <span class="niveau">{{ l.niveau }}</span>
+              @if (l.detail) { <span class="langue-detail">{{ l.detail }}</span> }
+            </li>
+          }
+        </ul>
+      </section>
 
-        <!-- Langues -->
-        <section class="cv-section">
-          <h3 class="section-title">
-            <span class="icon">🌍</span>
-            Langues
-          </h3>
-          <div class="languages">
-            <div *ngFor="let lang of languages" class="language-item">
-              <div class="lang-header">
-                <span class="lang-name">{{ lang.name }}</span>
-                <span class="lang-level">{{ lang.level }}</span>
+      <section class="bloc">
+        <h2 class="titre-bloc">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false">@for (d of icones['profil']; track d) { <path [attr.d]="d" /> }</svg>
+          Qualités
+        </h2>
+        <ul class="pastilles">
+          @for (q of qualites; track q) { <li class="pastille">{{ q }}</li> }
+        </ul>
+      </section>
+
+      <section class="bloc">
+        <h2 class="titre-bloc">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false">@for (d of icones['potager']; track d) { <path [attr.d]="d" /> }</svg>
+          Centres d'intérêt
+        </h2>
+        <ul class="interets">
+          @for (i of interets; track i.nom) {
+            <li>
+              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false">@for (d of icones[i.icone]; track d) { <path [attr.d]="d" /> }</svg>
+              {{ i.nom }}
+            </li>
+          }
+        </ul>
+      </section>
+    </aside>
+
+    <main id="contenu" class="colonne-principale">
+      <section class="bloc">
+        <h2 class="titre-bloc">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false">@for (d of icones['profil']; track d) { <path [attr.d]="d" /> }</svg>
+          Profil
+        </h2>
+        <p class="texte">{{ profil }}</p>
+      </section>
+
+      <section class="bloc" id="logiciels">
+        <h2 class="titre-bloc">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false">@for (d of icones['outils']; track d) { <path [attr.d]="d" /> }</svg>
+          Logiciels et technologies
+        </h2>
+        @for (groupe of logiciels; track groupe.titre) {
+          <div class="famille">
+            <h3 class="titre-famille">{{ groupe.titre }}</h3>
+            <ul class="logiciels">
+              @for (l of groupe.items; track l.nom) {
+                <li class="logiciel">
+                  @if (l.logo && logos[l.logo]) {
+                    <svg class="logo" viewBox="0 0 24 24" role="img" [attr.aria-label]="l.nom"><path [attr.d]="logos[l.logo].chemin" /></svg>
+                  } @else {
+                    <span class="logo monogramme-logo" aria-hidden="true">{{ l.monogramme ?? l.nom.slice(0, 2) }}</span>
+                  }
+                  <span class="logiciel-nom">{{ l.nom }}</span>
+                </li>
+              }
+            </ul>
+          </div>
+        }
+      </section>
+
+      <section class="bloc">
+        <h2 class="titre-bloc">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false">@for (d of icones['mallette']; track d) { <path [attr.d]="d" /> }</svg>
+          Expériences
+        </h2>
+        <ol class="chronologie">
+          @for (e of experiences; track e.poste + e.periode) {
+            <li class="entree">
+              <div class="entree-tete">
+                <h3 class="entree-titre">{{ e.poste }}</h3>
+                <p class="entree-periode">{{ e.periode }}</p>
               </div>
-              <div *ngIf="lang.detail" class="lang-detail">{{ lang.detail }}</div>
-            </div>
-          </div>
-        </section>
+              <p class="entree-organisation">{{ e.organisation }}</p>
+              <p class="texte">{{ e.description }}</p>
+              @if (e.technologies.length) {
+                <ul class="pastilles petit">
+                  @for (t of e.technologies; track t) { <li class="pastille">{{ t }}</li> }
+                </ul>
+              }
+            </li>
+          }
+        </ol>
+      </section>
 
-        <!-- Centres d'intérêt -->
-        <section class="cv-section">
-          <h3 class="section-title">
-            <span class="icon">❤️</span>
-            Centres d'intérêt
-          </h3>
-          <div class="interests">
-            <div *ngFor="let interest of interests" class="interest-item">
-              <span class="interest-icon">{{ interest.icon }}</span>
-              <span class="interest-name">{{ interest.name }}</span>
-            </div>
-          </div>
-        </section>
-
-        <!-- Compétences techniques -->
-        <section class="cv-section">
-          <h3 class="section-title">
-            <span class="icon">💻</span>
-            Compétences
-          </h3>
-
-          <div class="skills-category">
-            <h4 class="category-title">Front-End Web</h4>
-            <div class="skill-tags">
-              <span *ngFor="let skill of skills.frontend" class="skill-tag">{{ skill }}</span>
-            </div>
-          </div>
-
-          <div class="skills-category">
-            <h4 class="category-title">Back-End Web</h4>
-            <div class="skill-tags">
-              <span *ngFor="let skill of skills.backend" class="skill-tag">{{ skill }}</span>
-            </div>
-          </div>
-
-          <div class="skills-category">
-            <h4 class="category-title">Base de Données</h4>
-            <div class="skill-tags">
-              <span *ngFor="let skill of skills.database" class="skill-tag">{{ skill }}</span>
-            </div>
-          </div>
-
-          <div class="skills-category">
-            <h4 class="category-title">Logiciel</h4>
-            <div class="skill-tags">
-              <span *ngFor="let skill of skills.software" class="skill-tag">{{ skill }}</span>
-            </div>
-          </div>
-
-       
-        </section>
-
-      </aside>
-
-      <!-- Colonne principale -->
-      <div class="main-content">
-
-        <!-- Formation -->
-        <section class="cv-section">
-          <h3 class="section-title main-title">
-            <span class="icon">🎓</span>
-            Formation / Diplômes
-          </h3>
-
-          <div class="timeline">
-            <div *ngFor="let edu of education" class="timeline-item">
-              <div class="timeline-marker">{{ edu.icon }}</div>
-              <div class="timeline-content">
-                <h4 class="timeline-title">{{ edu.degree }}</h4>
-                <div class="timeline-subtitle">{{ edu.school }} - {{ edu.location }}</div>
-                <div class="timeline-period">{{ edu.period }}</div>
+      <section class="bloc">
+        <h2 class="titre-bloc">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false">@for (d of icones['code']; track d) { <path [attr.d]="d" /> }</svg>
+          Projets personnels
+        </h2>
+        <ul class="projets">
+          @for (p of projets; track p.poste) {
+            <li class="projet">
+              <div class="entree-tete">
+                <h3 class="entree-titre">{{ p.poste }}</h3>
+                <p class="entree-periode">{{ p.periode }}</p>
               </div>
-            </div>
-          </div>
-        </section>
-
-        <!-- Expériences -->
-        <section class="cv-section">
-          <h3 class="section-title main-title">
-            <span class="icon">💼</span>
-            Expériences
-          </h3>
-
-          <div class="experiences">
-            <div *ngFor="let exp of experiences" class="experience-card">
-              <div class="exp-header">
-                <div class="exp-icon">{{ exp.icon }}</div>
-                <div class="exp-info">
-                  <h4 class="exp-title">{{ exp.title }}</h4>
-                  <div class="exp-company">{{ exp.company }}</div>
-                  <div class="exp-period">{{ exp.period }}</div>
-                </div>
-              </div>
-              <div class="exp-body">
-                <p class="exp-description">{{ exp.description }}</p>
-                <div *ngIf="exp.technologies" class="exp-tech">
-                  <strong>Technologies :</strong> {{ exp.technologies }}
-                </div>
-                <div *ngIf="exp.link" class="exp-link">
-                  <a [href]="exp.link" target="_blank" rel="noopener" class="link-button">
-                    🔗 Visiter le site
+              <p class="texte">{{ p.description }}</p>
+              <ul class="pastilles petit">
+                @for (t of p.technologies; track t) { <li class="pastille">{{ t }}</li> }
+              </ul>
+              @if (p.lien) {
+                <p class="projet-lien">
+                  <a [href]="p.lien" target="_blank" rel="noopener noreferrer">
+                    {{ p.libelleLien }}
+                    <svg class="ico ico-petit" viewBox="0 0 24 24" aria-hidden="true" focusable="false">@for (d of icones['externe']; track d) { <path [attr.d]="d" /> }</svg>
                   </a>
-                </div>
+                </p>
+              }
+            </li>
+          }
+        </ul>
+      </section>
+
+      <section class="bloc">
+        <h2 class="titre-bloc">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false">@for (d of icones['diplome']; track d) { <path [attr.d]="d" /> }</svg>
+          Formation
+        </h2>
+        <ol class="chronologie">
+          @for (f of formations; track f.diplome) {
+            <li class="entree">
+              <div class="entree-tete">
+                <h3 class="entree-titre">{{ f.diplome }}</h3>
+                <p class="entree-periode">{{ f.periode }}</p>
               </div>
-            </div>
-          </div>
-        </section>
+              <p class="entree-organisation">{{ f.etablissement }}</p>
+            </li>
+          }
+        </ol>
+      </section>
+    </main>
+  </div>
 
-        <!-- Projets personnels -->
-        <section class="cv-section">
-          <h3 class="section-title main-title">
-            <span class="icon">🚀</span>
-            Projets personnels
-          </h3>
-
-          <div class="experiences">
-            <div *ngFor="let project of projects" class="experience-card">
-              <div class="exp-header">
-                <div class="exp-icon">{{ project.icon }}</div>
-                <div class="exp-info">
-                  <h4 class="exp-title">{{ project.title }}</h4>
-                  <div class="exp-company">{{ project.company }}</div>
-                  <div class="exp-period">{{ project.period }}</div>
-                </div>
-              </div>
-              <div class="exp-body">
-                <p class="exp-description">{{ project.description }}</p>
-                <div *ngIf="project.technologies" class="exp-tech">
-                  <strong>Technologies :</strong> {{ project.technologies }}
-                </div>
-                <div *ngIf="project.link" class="exp-link">
-                  <a [href]="project.link" target="_blank" rel="noopener" class="link-button">
-                    🔗 Visiter {{ project.title }}
-                  </a>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-      </div>
-    </div>
-  </main>
-
-  <!-- Footer -->
-  <footer class="cv-footer">
-    <nav *ngIf="projectLinks.length" class="footer-projects" aria-label="Mes projets">
-      <span>Mes projets :</span>
-      <a *ngFor="let project of projectLinks" [href]="project.link" target="_blank" rel="noopener">{{ project.title }}</a>
-    </nav>
-    <p>&copy; 2026 {{ personalInfo.name }} - Tous droits réservés</p>
+  <footer class="pied">
+    <p>© {{ annee }} {{ identite.nom }}</p>
+    <p class="discret">Logos de technologies : paquet simple-icons (CC0). Les marques appartiennent à leurs propriétaires.</p>
   </footer>
 </div>

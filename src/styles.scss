@@ -1,38 +1,27 @@
-/* Global styles - Thème Provence */
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
-
-* {
-  margin: 0;
-  padding: 0;
+/* Styles globaux : une remise à zéro minimale. Aucune police externe (pas de requête vers un tiers) : la police du système est utilisée. */
+*,
+*::before,
+*::after {
   box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
   margin: 0;
-  font-family: 'Poppins', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: #f6f3ec;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  background: #F5E6C4;
 }
 
-html, body {
-  height: 100%;
-}
-
-/* Scrollbar personnalisée - Thème Provence */
-::-webkit-scrollbar {
-  width: 10px;
-}
-
-::-webkit-scrollbar-track {
-  background: #F5E6C4;
-}
-
-::-webkit-scrollbar-thumb {
-  background: linear-gradient(180deg, #7B68BE, #B8A8E8);
-  border-radius: 10px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: linear-gradient(180deg, #6B5AAE, #A898D8);
+@media print {
+  @page {
+    size: A4;
+    margin: 8mm;
+  }
+  body {
+    background: #fff;
+  }
 }
