@@ -203,7 +203,7 @@ export class AppComponent {
       libelleLien: 'calculerdetete.fr'
     },
     {
-      poste: 'Potager du mois : calendrier des semis',
+      poste: 'Quoisemer : calendrier des semis',
       organisation: 'Projet personnel',
       periode: 'Octobre 2026 - Présent',
       description:
