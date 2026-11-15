@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<link rel="canonical" href="https://lorenzogeano.com/seo-crawler/confidentialite/">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Confidentialité de SEO Crawler</title>
+<meta name="description" content="Ce que SEO Crawler fait des données, y compris celles de Google Search Console : tout reste sur ton ordinateur, rien n'est envoyé à l'éditeur.">
+<style>
+  :root { --fond: #ffffff; --texte: #1b1f24; --muted: #59636e; --bordure: #d5dae0; --surface: #f4f6f8; --accent: #1f5fbf; --sur-accent: #ffffff; }
+  @media (prefers-color-scheme: dark) {
+    :root { --fond: #14171a; --texte: #e6e9ec; --muted: #9aa5b1; --bordure: #2f353b; --surface: #1c2024; --accent: #6ea3f0; --sur-accent: #0e1115; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--fond); color: var(--texte); font: 400 17px/1.6 system-ui, sans-serif; }
+  main { max-width: 760px; margin: 0 auto; padding: 48px 16px 64px; }
+  h1 { font-size: 2rem; line-height: 1.2; margin: 0 0 12px; }
+  h2 { font-size: 1.25rem; margin: 40px 0 8px; }
+  p, li { color: var(--texte); }
+  .lead { font-size: 1.15rem; color: var(--muted); }
+  .dl { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); margin: 24px 0 8px; }
+  .dl a { display: block; padding: 14px 16px; border: 1px solid var(--bordure); border-radius: 8px; background: var(--surface); color: var(--texte); text-decoration: none; }
+  .dl a:hover, .dl a:focus-visible { border-color: var(--accent); }
+  .dl strong { display: block; color: var(--accent); }
+  .dl small { color: var(--muted); }
+  .btn { display: inline-block; padding: 10px 18px; border-radius: 6px; background: var(--accent); color: var(--sur-accent); text-decoration: none; font-weight: 600; }
+  ul { padding-left: 20px; }
+  table { border-collapse: collapse; width: 100%; font-size: .95rem; }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--bordure); }
+  .note { color: var(--muted); font-size: .95rem; }
+  a { color: var(--accent); }
+  footer { margin-top: 56px; color: var(--muted); font-size: .9rem; border-top: 1px solid var(--bordure); padding-top: 16px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Confidentialité de SEO Crawler</h1>
+  <p class="lead">SEO Crawler est une application de bureau. L'éditeur ne reçoit aucune de tes données : tout est lu et gardé sur ton ordinateur. Dernière mise à jour : 15 novembre 2026.</p>
+
+  <h2>Les données que l'application lit</h2>
+  <ul>
+    <li><strong>Les pages des sites que tu explores.</strong> Le contenu public de ces pages est lu par ton ordinateur pour produire le rapport. Les rapports restent dans le dossier de données de l'application.</li>
+    <li><strong>Tes données Google Search Console, seulement si tu te connectes.</strong> Avec « Se connecter avec Google », l'application demande l'accès en lecture seule (étendue <code>webmasters.readonly</code>) pour lire les clics, impressions, positions et requêtes des sites de ton compte, et l'état d'indexation des pages que tu inspectes. Elle ne peut rien modifier dans ta Search Console.</li>
+  </ul>
+
+  <h2>Ce que l'application fait de ces données</h2>
+  <p>Elle les affiche dans l'application, les rattache aux pages explorées (colonnes clics et impressions, classement des problèmes) et les garde dans le dossier de données de ton ordinateur. Elles ne sont ni envoyées à l'éditeur, ni vendues, ni transmises à un tiers, ni utilisées pour de la publicité ou pour entraîner des modèles. Si tu actives la connexion à Claude Code (MCP), c'est ton propre assistant, sur ton ordinateur, qui lit ces rapports : le serveur écoute seulement sur ton ordinateur et exige un jeton.</p>
+
+  <h2>Où est gardé le jeton Google</h2>
+  <p>Le jeton d'accès est enregistré dans le dossier de données de l'application, dans un fichier lisible par toi seul. Il ne permet que la lecture seule décrite plus haut.</p>
+
+  <h2>Te déconnecter et tout effacer</h2>
+  <ul>
+    <li>« Se déconnecter de Google » (Réglages, Search Console) efface le jeton et retire l'autorisation chez Google.</li>
+    <li>Tu peux aussi retirer l'accès sur <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a>.</li>
+    <li>Désinstaller l'application et supprimer son dossier de données efface tout le reste.</li>
+  </ul>
+
+  <h2>Connexions réseau</h2>
+  <p>L'application contacte seulement : les sites que tu lui demandes d'explorer ; les serveurs de Google (connexion et API Search Console) si tu te connectes ; GitHub pour chercher une nouvelle version (désactivable dans les réglages). Elle n'envoie aucun compteur d'usage ni rapport d'erreur.</p>
+
+  <h2>Conformité aux règles de Google</h2>
+  <p>L'utilisation et le transfert à toute autre application des informations reçues des API de Google respectent la <a href="https://developers.google.com/terms/api-services-user-data-policy">Politique relative aux données utilisateur des services API de Google</a>, y compris les exigences d'utilisation limitée.</p>
+
+  <h2>Contact</h2>
+  <p>Lorenzo Geano, <a href="mailto:lorenzogeano.pro@gmail.com">lorenzogeano.pro@gmail.com</a>.</p>
+
+  <footer>Fait par <a href="https://lorenzogeano.com">Lorenzo Geano</a>.</footer>
+</main>
+</body>
+</html>
