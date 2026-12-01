@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stack technique de mes sites et applications - Lorenzo GEANO</title>
+<meta name="description" content="Les outils et services qui font tourner mes sites et mes applications Android : Astro, Angular, Cloudflare, Search Console, GA4, AdSense, Capacitor, Google Play. Un modèle à reprendre pour lancer un site ou une application.">
+<link rel="canonical" href="https://lorenzogeano.com/stack/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<meta name="author" content="Lorenzo GEANO">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="Lorenzo GEANO">
+<meta property="og:title" content="Stack technique de mes sites et applications">
+<meta property="og:description" content="Hébergement, SEO, mesure d'audience, publicité, tests et applications Android : tout ce qu'il faut pour un site ou une application, avec les outils que j'utilise.">
+<meta property="og:url" content="https://lorenzogeano.com/stack/">
+<meta property="og:image" content="https://lorenzogeano.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@LorenzoGDev">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Stack technique de mes sites et applications",
+  "description": "Les outils et services qui font tourner mes sites et mes applications Android, avec la liste à suivre pour lancer un nouveau projet.",
+  "inLanguage": "fr-FR",
+  "datePublished": "2026-12-01",
+  "dateModified": "2026-12-01",
+  "url": "https://lorenzogeano.com/stack/",
+  "mainEntityOfPage": "https://lorenzogeano.com/stack/",
+  "author": {
+    "@type": "Person",
+    "name": "Lorenzo GEANO",
+    "url": "https://lorenzogeano.com/",
+    "jobTitle": "Ingénieur informatique",
+    "sameAs": ["https://x.com/LorenzoGDev"]
+  }
+}
+</script>
+<style>
+  :root {
+    --encre: #231f33;
+    --encre-douce: #46405c;
+    --discret: #67617c;
+    --fond: #f6f3ec;
+    --carte: #ffffff;
+    --trait: #e5e0d4;
+    --accent: #5b4bb7;
+    --accent-doux: #eeebfa;
+    --code-fond: #f1eee6;
+    --logo-fond: #1f1b3a;
+    --logo-l: #ffffff;
+    --logo-g: #8f7cf0;
+    --rayon: 14px;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --encre: #ece9f5;
+      --encre-douce: #c9c4da;
+      --discret: #a29cb8;
+      --fond: #16141f;
+      --carte: #1f1c2b;
+      --trait: #34304a;
+      --accent: #a99cf5;
+      --accent-doux: #2a2545;
+      --code-fond: #2a2738;
+      --logo-fond: #2a2545;
+      color-scheme: dark;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--fond);
+    color: var(--encre);
+    font: 16px/1.65 system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  }
+  .page {
+    max-width: 920px;
+    margin: 0 auto;
+    padding-block: 28px 64px;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+  }
+  a { color: var(--accent); text-underline-offset: 2px; }
+  a:hover { text-decoration-thickness: 2px; }
+  .haut { display: flex; align-items: center; gap: 12px; margin-bottom: 36px; font-size: 15px; }
+  .haut a { color: var(--encre); text-decoration: none; font-weight: 600; display: flex; align-items: center; gap: 10px; }
+  .haut svg { width: 34px; height: 34px; flex: none; }
+  .haut .retour { margin-left: auto; font-weight: 500; color: var(--accent); }
+  .pastille {
+    display: inline-block; font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase;
+    color: var(--accent); background: var(--accent-doux); border-radius: 999px; padding: 3px 12px;
+  }
+  h1 { font-size: clamp(28px, 5vw, 40px); line-height: 1.15; margin: 14px 0 16px; text-wrap: balance; letter-spacing: -.01em; }
+  h2 { font-size: 24px; line-height: 1.25; margin: 56px 0 12px; text-wrap: balance; scroll-margin-top: 16px; }
+  h3 { font-size: 18px; margin: 28px 0 8px; }
+  p, li { max-width: 70ch; }
+  .reponse { font-size: 18px; color: var(--encre); margin: 0 0 14px; }
+  .meta { color: var(--discret); font-size: 14px; margin: 0 0 28px; }
+  .sommaire {
+    background: var(--carte); border: 1px solid var(--trait); border-radius: var(--rayon);
+    padding: 18px 22px; margin: 0 0 8px;
+  }
+  .sommaire strong { display: block; margin-bottom: 6px; }
+  .sommaire ol { margin: 0; padding-left: 22px; columns: 2 220px; column-gap: 32px; }
+  .sommaire li { margin: 0; padding: 2px 0; break-inside: avoid; }
+  .tableau { overflow-x: auto; margin: 14px 0 8px; border: 1px solid var(--trait); border-radius: var(--rayon); background: var(--carte); }
+  table { border-collapse: collapse; width: 100%; font-size: 15px; }
+  th, td { text-align: left; vertical-align: top; padding: 10px 14px; border-bottom: 1px solid var(--trait); }
+  th { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--discret); font-weight: 600; white-space: nowrap; }
+  tr:last-child td { border-bottom: 0; }
+  td:first-child { font-weight: 600; white-space: nowrap; }
+  td:nth-child(2) { min-width: 180px; }
+  td:last-child { min-width: 220px; color: var(--encre-douce); }
+  code { font: 14px/1.4 ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace; background: var(--code-fond); padding: 1px 6px; border-radius: 6px; }
+  .carte {
+    background: var(--carte); border: 1px solid var(--trait); border-left: 4px solid var(--accent);
+    border-radius: var(--rayon); padding: 14px 18px; margin: 16px 0;
+  }
+  .carte p { margin: 0; }
+  .liste-cases { list-style: none; padding-left: 0; }
+  .liste-cases li { position: relative; padding-left: 30px; margin: 8px 0; }
+  .liste-cases li::before {
+    content: ""; position: absolute; left: 0; top: 4px; width: 16px; height: 16px;
+    border: 2px solid var(--accent); border-radius: 4px;
+  }
+  ol.etapes { padding-left: 22px; }
+  ol.etapes li { margin: 8px 0; }
+  .prix { white-space: nowrap; }
+  footer { margin-top: 64px; padding-top: 20px; border-top: 1px solid var(--trait); color: var(--discret); font-size: 14px; }
+  @media (max-width: 520px) {
+    body { font-size: 15px; }
+    .haut .retour { display: none; }
+    td:first-child { white-space: normal; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+<header class="haut">
+  <a href="/">
+    <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="var(--logo-fond)"/><path d="M15 14v34h16" fill="none" stroke="var(--logo-l)" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M51 21.5A14.5 14.5 0 1 0 54 34H43" fill="none" stroke="var(--logo-g)" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    Lorenzo GEANO
+  </a>
+  <a class="retour" href="/">Voir mon CV</a>
+</header>
+
+<main>
+<span class="pastille">Stack technique</span>
+<h1>Stack technique de mes sites et applications</h1>
+<p class="reponse">Mes cinq sites et mes deux applications Android tournent avec Astro et Angular pour les pages, Cloudflare pour l'hébergement, Google Search Console, GA4 et Bing pour la mesure, AdSense pour les revenus et Capacitor pour le mobile. Presque tout est gratuit : un nom de domaine par site et 25 dollars une fois pour le compte Google Play suffisent.</p>
+<p>Cette page sert de modèle : chaque section dit quel besoin couvrir, l'outil que j'utilise et pourquoi. Elle se termine par la liste des comptes à créer et la liste à cocher avant une mise en ligne.</p>
+<p class="meta">Par Lorenzo GEANO, ingénieur informatique · Publié le 1er décembre 2026</p>
+
+<nav class="sommaire" aria-label="Sommaire">
+  <strong>Sommaire</strong>
+  <ol>
+    <li><a href="#projets">Les projets concernés</a></li>
+    <li><a href="#pages">Construire les pages</a></li>
+    <li><a href="#hebergement">Héberger et déployer</a></li>
+    <li><a href="#seo">SEO technique</a></li>
+    <li><a href="#contenu">Contenu et assistants IA</a></li>
+    <li><a href="#mesure">Mesurer l'audience</a></li>
+    <li><a href="#outils-seo">Outils d'audit SEO</a></li>
+    <li><a href="#revenus">Publicité et affiliation</a></li>
+    <li><a href="#qualite">Tests et qualité</a></li>
+    <li><a href="#mobile">Application Android</a></li>
+    <li><a href="#dev">Poste de développement</a></li>
+    <li><a href="#comptes">Comptes à créer</a></li>
+    <li><a href="#checklist">Avant la mise en ligne</a></li>
+  </ol>
+</nav>
+
+<h2 id="projets">Les projets concernés</h2>
+<p>La stack décrite ici fait tourner cinq sites en ligne et deux applications Android prêtes pour Google Play.</p>
+<div class="tableau"><table>
+  <thead><tr><th>Projet</th><th>Technologie</th><th>Ce que c'est</th></tr></thead>
+  <tbody>
+    <tr><td><a href="https://simulateurfinance.fr" rel="noopener noreferrer">simulateurfinance.fr</a></td><td>Angular 18 prérendu, PrimeNG</td><td>Plus de 150 simulateurs financiers et des milliers de pages par montant.</td></tr>
+    <tr><td><a href="https://calculerdetete.fr" rel="noopener noreferrer">calculerdetete.fr</a></td><td>Astro 7, Preact, Tailwind 4</td><td>Jeux et astuces de calcul mental, outils de calcul.</td></tr>
+    <tr><td><a href="https://quoisemer.fr" rel="noopener noreferrer">quoisemer.fr</a></td><td>Astro 7, Tailwind 4</td><td>Calendrier des semis et fiches du potager, plus de 500 pages.</td></tr>
+    <tr><td><a href="https://mnemoz.com" rel="noopener noreferrer">mnemoz.com</a></td><td>Angular 22 rendu serveur, Spring Boot 3.5, MySQL</td><td>Culture générale : quiz, cours, révision espacée, comptes.</td></tr>
+    <tr><td>lorenzogeano.com</td><td>Angular 19</td><td>Mon CV et cette page.</td></tr>
+    <tr><td>Applications Android</td><td>Capacitor 7, Preact, Vite</td><td>Calculer de tête et Quoisemer, en préparation pour Google Play.</td></tr>
+  </tbody>
+</table></div>
+
+<h2 id="pages">Construire les pages</h2>
+<p>Un site de contenu se fait avec Astro, un site d'outils riches avec Angular prérendu : dans les deux cas, chaque page indexable sort du build en HTML complet, lisible sans JavaScript.</p>
+<div class="tableau"><table>
+  <thead><tr><th>Besoin</th><th>Outil</th><th>Pourquoi</th></tr></thead>
+  <tbody>
+    <tr><td>Site de contenu</td><td>Astro 7</td><td>HTML statique, zéro JavaScript par défaut, îlots interactifs seulement là où il en faut.</td></tr>
+    <tr><td>Interactivité légère</td><td>Preact</td><td>L'API de React en 4 Ko ; un îlot sans hasard se rend côté serveur (<code>client:load</code>), donc sans décalage de mise en page.</td></tr>
+    <tr><td>Styles</td><td>Tailwind CSS 4</td><td>Couleurs en variables CSS, thème clair et sombre, pas de feuille de style qui grossit.</td></tr>
+    <tr><td>Application riche</td><td>Angular (SSR et prérendu)</td><td>Formulaires, graphiques (Chart.js), cartes (Leaflet) ; le prérendu garde des pages indexables.</td></tr>
+    <tr><td>API et comptes</td><td>Spring Boot 3.5, Java 17, MySQL</td><td>Comptes, scores, classements, génération de quiz par IA.</td></tr>
+    <tr><td>Plusieurs sites</td><td>Monorepo npm (workspaces)</td><td>Un kit partagé (en-tête, pied, SEO, recherche, PWA, pages légales, vérification du build) ; chaque site ne garde que sa configuration.</td></tr>
+    <tr><td>Hors ligne</td><td>Service worker et manifeste</td><td>Le site s'installe comme une application et rouvre les pages déjà vues sans réseau.</td></tr>
+  </tbody>
+</table></div>
+<div class="carte"><p>À retenir : une application Angular ou React rendue seulement dans le navigateur envoie aux robots un HTML presque vide. Google finit par exécuter le JavaScript, la plupart des robots d'IA non. Tout ce qui doit être trouvé se prérend.</p></div>
+
+<h2 id="hebergement">Héberger et déployer</h2>
+<p>Les sites sont sur Cloudflare Workers, déployés à chaque push sur GitHub, gratuitement à ce volume ; seul le backend Java tourne ailleurs, sur Render.</p>
+<div class="tableau"><table>
+  <thead><tr><th>Besoin</th><th>Outil</th><th>Comment je l'utilise</th></tr></thead>
+  <tbody>
+    <tr><td>Hébergement</td><td>Cloudflare Workers</td><td>Fichiers statiques servis par Cloudflare ; un petit Worker décide des 404, des redirections et des routes à paramètre.</td></tr>
+    <tr><td>Déploiement</td><td>Workers Builds (GitHub)</td><td>Un Worker par site, <code>wrangler.jsonc</code> dans le dossier du site, build à chaque push.</td></tr>
+    <tr><td>DNS et HTTPS</td><td>Cloudflare</td><td>« Always Use HTTPS », <code>www</code> redirigé en 301 vers le domaine nu, HSTS.</td></tr>
+    <tr><td>Backend</td><td>Render</td><td>Le service gratuit s'endort après 15 minutes : une tâche planifiée du Worker l'appelle toutes les 10 minutes.</td></tr>
+    <tr><td>Petit site</td><td>Netlify</td><td>Ce CV : déploiement automatique depuis la branche <code>main</code>.</td></tr>
+    <tr><td>Code</td><td>GitHub</td><td>Un dépôt par projet, Dependabot pour les mises à jour groupées.</td></tr>
+  </tbody>
+</table></div>
+<p>Une adresse inconnue doit répondre 404, pas 200 avec la page d'accueil : Google traite ce faux 200 comme un doublon de l'accueil.</p>
+
+<h2 id="seo">SEO technique</h2>
+<p>Le build échoue s'il trouve un lien interne cassé, un titre ou une description en double, une canonique fausse ou une page absente du sitemap : les erreurs de SEO technique ne partent jamais en ligne.</p>
+<div class="tableau"><table>
+  <thead><tr><th>Élément</th><th>Ce que je fais</th><th>Détail</th></tr></thead>
+  <tbody>
+    <tr><td>Sitemap</td><td>Généré au build</td><td>Le <code>lastmod</code> vient de la date du dernier commit qui a changé la page, jamais de la date du build.</td></tr>
+    <tr><td>robots.txt</td><td>Tout autorisé</td><td>Robots d'IA compris (GPTBot, ClaudeBot, PerplexityBot) ; vérifier aussi que Cloudflare ne les bloque pas.</td></tr>
+    <tr><td>llms.txt</td><td>Plan du site en Markdown</td><td>Pour les assistants ; effet non prouvé, coût presque nul.</td></tr>
+    <tr><td>Données structurées</td><td>JSON-LD</td><td><code>WebSite</code>, <code>Organization</code>, <code>Person</code>, <code>Article</code>, <code>BreadcrumbList</code>, <code>FAQPage</code>, <code>HowTo</code>, <code>WebApplication</code>, liés par des <code>@id</code> communs.</td></tr>
+    <tr><td>Balises</td><td>Une par page</td><td>Un seul <code>h1</code>, titre et description uniques, canonique, Open Graph, image de partage.</td></tr>
+    <tr><td>Maillage interne</td><td>Calculé</td><td>Chaque page indexable reçoit au moins 3 liens depuis le contenu d'autres pages et en donne 3 ; les blocs « À lire aussi » sont calculés par proximité de sujet.</td></tr>
+    <tr><td>IndexNow</td><td>Après chaque déploiement</td><td>Prévient Bing, Yandex, Seznam et Naver des seules pages modifiées. Google, lui, lit le sitemap.</td></tr>
+    <tr><td>Redirections</td><td>301</td><td>http vers https, <code>www</code> vers le domaine nu, adresse sans slash final vers la bonne.</td></tr>
+    <tr><td>Pages faibles</td><td><code>noindex, follow</code></td><td>Une famille de pages générées que Google n'indexe pas sort du sitemap et perd sa publicité.</td></tr>
+  </tbody>
+</table></div>
+
+<h2 id="contenu">Contenu et assistants IA</h2>
+<p>La règle principale est la réponse d'abord : sous le <code>h1</code> et sous chaque <code>h2</code>, la première phrase donne la réponse complète, avec son chiffre, son unité et sa période.</p>
+<ul>
+  <li><strong>Titres en question</strong> tirés des vraies requêtes de la Search Console, pas inventés.</li>
+  <li><strong>Sources visibles</strong> pour chaque chiffre : un document lu, avec ce qu'il couvre, et un script qui revérifie les citations mot pour mot.</li>
+  <li><strong>En-tête d'article identique partout</strong> : fil d'Ariane, rubrique, titre, description, photo et nom de l'auteur, dates de publication et de mise à jour, durée de lecture.</li>
+  <li><strong>Dates vraies</strong> : la date affichée, celle du JSON-LD et celle du sitemap viennent du même calcul.</li>
+  <li><strong>Mentions extérieures</strong> : le levier le plus fort pour être cité par un assistant, et le seul qui ne se code pas.</li>
+</ul>
+
+<h2 id="mesure">Mesurer l'audience</h2>
+<p>Je mesure avec Google Search Console, Bing Webmaster Tools, GA4 chargé par Google Tag Manager et Ahrefs Web Analytics, tous gratuits.</p>
+<div class="tableau"><table>
+  <thead><tr><th>Besoin</th><th>Outil</th><th>Comment je l'utilise</th></tr></thead>
+  <tbody>
+    <tr><td>Recherche Google</td><td>Google Search Console</td><td>Une propriété de domaine (<code>sc-domain:</code>) par site : requêtes, positions, pages indexées, sitemap, inspection d'URL.</td></tr>
+    <tr><td>Recherche Bing</td><td>Bing Webmaster Tools</td><td>Plusieurs assistants IA s'appuient sur l'index de Bing ; import direct depuis la Search Console.</td></tr>
+    <tr><td>Audience</td><td>GA4 via Google Tag Manager</td><td>Consent Mode v2 : tout est refusé par défaut, les cookies attendent l'accord du visiteur.</td></tr>
+    <tr><td>Consentement</td><td>CMP de Google (Confidentialité et messages)</td><td>Le bandeau certifié fourni avec AdSense, exigé pour les visiteurs européens.</td></tr>
+    <tr><td>Comptage sans cookie</td><td>Ahrefs Web Analytics</td><td>Visites et sources, y compris les assistants IA (chatgpt.com, perplexity.ai, gemini.google.com).</td></tr>
+    <tr><td>Performance</td><td>Lighthouse, PageSpeed Insights</td><td>Plus un script qui mesure le CLS de toutes les pages du sitemap dans Chromium à 390 px.</td></tr>
+  </tbody>
+</table></div>
+<p>Routine mensuelle : impressions, clics et position par page ; requêtes en position 5 à 20, les plus faciles à gagner ; pages non indexées ; visites venues des assistants. On corrige la page existante avant d'en écrire une nouvelle.</p>
+
+<h2 id="outils-seo">Outils d'audit SEO</h2>
+<p>Pour l'audit, j'utilise mon propre crawler, SEO Crawler, et deux services branchés à Claude Code par MCP : openSEO et Semrush.</p>
+<div class="tableau"><table>
+  <thead><tr><th>Outil</th><th>Type</th><th>Ce qu'il apporte</th></tr></thead>
+  <tbody>
+    <tr><td>SEO Crawler</td><td>Logiciel de bureau, développé par moi</td><td>Electron et Angular, plus de 120 règles, lecture de la Search Console, serveur MCP ; aucune donnée ne quitte l'ordinateur.</td></tr>
+    <tr><td>openSEO</td><td>Service, MCP</td><td>Search Console, GA4, liens entrants, volumes de mots-clés, résultats de recherche ; payé au crédit.</td></tr>
+    <tr><td>Semrush</td><td>Service, MCP</td><td>Concurrents, mots-clés, trafic estimé.</td></tr>
+    <tr><td>Test des résultats enrichis</td><td>Google, gratuit</td><td>Vérifie que le JSON-LD d'une page est compris.</td></tr>
+  </tbody>
+</table></div>
+
+<h2 id="revenus">Publicité et affiliation</h2>
+<p>Les revenus viennent de Google AdSense, avec des liens d'affiliation sur les comparatifs ; aucune publicité n'est posée sur une page trop courte ou en <code>noindex</code>.</p>
+<ul>
+  <li><strong>AdSense</strong> : emplacements déclarés par le site, rien d'affiché tant que l'identifiant <code>ca-pub-</code> n'est pas renseigné, fichier <code>ads.txt</code> à la racine.</li>
+  <li><strong>Affiliation</strong> : liens en <code>rel="sponsored nofollow noopener"</code>, mention du programme à côté des liens, lien construit seulement si l'identifiant existe.</li>
+  <li><strong>Pages légales</strong> : mentions légales, confidentialité, cookies, CGU, générées par le kit pour tous les sites.</li>
+</ul>
+
+<h2 id="qualite">Tests et qualité</h2>
+<p>Chaque projet a ses tests unitaires, des parties réelles jouées dans Chromium par Playwright et un audit d'accessibilité axe-core, lancés avant chaque push.</p>
+<div class="tableau"><table>
+  <thead><tr><th>Besoin</th><th>Outil</th><th>Usage</th></tr></thead>
+  <tbody>
+    <tr><td>Tests unitaires</td><td>Vitest, Karma et Jasmine</td><td>Vitest pour Astro et Preact, Karma pour Angular ; un barème se teste par ses relations, pas en recopiant ses valeurs.</td></tr>
+    <tr><td>Parcours réels</td><td>Playwright</td><td>Parties jouées et écrans de l'application, à 390 px.</td></tr>
+    <tr><td>Accessibilité</td><td>axe-core</td><td>WCAG 2.2 AA, thème clair et sombre, mobile et bureau ; le clavier et le lecteur d'écran restent à faire à la main.</td></tr>
+    <tr><td>Types</td><td><code>astro check</code>, TypeScript strict</td><td>Avant chaque build.</td></tr>
+    <tr><td>Hygiène</td><td>Tests maison</td><td>Ni émoji, ni dégradé, ni couleur écrite en dur.</td></tr>
+  </tbody>
+</table></div>
+
+<h2 id="mobile">Application Android</h2>
+<p>Mes applications Android sont écrites en Preact avec Vite, puis emballées par Capacitor 7 et publiées sur Google Play en bundle signé (<code>.aab</code>).</p>
+<h3>Deux façons de faire</h3>
+<ul>
+  <li><strong>Une vraie application</strong> (Calculer de tête) : interface de téléphone à onglets, qui réutilise le moteur de jeu du site par un alias d'import.</li>
+  <li><strong>Le site emballé</strong> (Quoisemer) : le même build Astro, avec une barre d'onglets et des écrans propres à l'application, tous les styles limités à <code>html.app</code> pour ne jamais toucher le site web.</li>
+</ul>
+<div class="tableau"><table>
+  <thead><tr><th>Besoin</th><th>Outil</th><th>Détail</th></tr></thead>
+  <tbody>
+    <tr><td>Emballage natif</td><td>Capacitor 7</td><td>Le même HTML, CSS et JavaScript que le web, dans une WebView Android.</td></tr>
+    <tr><td>Notifications</td><td><code>@capacitor/local-notifications</code></td><td>Rappels calculés sur le téléphone : aucun serveur, aucune donnée envoyée.</td></tr>
+    <tr><td>Partage, fichiers</td><td><code>@capacitor/share</code>, <code>@capacitor/filesystem</code></td><td>Partager un score, sauvegarder ses données dans un fichier.</td></tr>
+    <tr><td>Avis et mises à jour</td><td>in-app-review, app-update</td><td>Demande d'avis Google Play et invitation à mettre à jour.</td></tr>
+    <tr><td>Construction</td><td>Android SDK, Gradle, JDK 21</td><td><code>minSdk 24</code>, <code>targetSdk 36</code>, affichage bord à bord d'Android 15.</td></tr>
+    <tr><td>Signature</td><td>Clé d'envoi et Play App Signing</td><td>La clé et ses mots de passe restent hors de git, en double sauvegarde : perdue, elle ne se refait pas sans Google.</td></tr>
+    <tr><td>Fiche du store</td><td>Scripts Playwright</td><td>Icône 512 px, bannière 1024 × 500, captures d'écran générées depuis l'application elle-même.</td></tr>
+    <tr><td>Confidentialité</td><td>Page sur le site</td><td>Google Play demande l'adresse d'une politique de confidentialité propre à l'application.</td></tr>
+  </tbody>
+</table></div>
+<div class="carte"><p>Deux pièges : Capacitor renvoie <code>index.html</code> pour toute adresse sans point dans son dernier segment, donc les liens d'un site emballé doivent viser <code>…/index.html</code>. Et un compte développeur personnel récent doit faire tester l'application en test fermé par 12 testeurs pendant 14 jours avant de pouvoir la publier.</p></div>
+<p>Chaque version envoyée demande un <code>versionCode</code> plus grand ; l'identifiant de l'application (<code>com.exemple.app</code>) ne change plus après la première publication.</p>
+
+<h2 id="dev">Poste de développement</h2>
+<p>Je développe sous Linux (Fedora) avec VS Code, Node.js et npm, et Claude Code comme assistant de programmation.</p>
+<ul>
+  <li><strong>Claude Code</strong> avec un fichier <code>CLAUDE.md</code> par projet (règles, commandes, pièges connus) et des skills versionnés : mise en ligne, ajout d'un article, ajout d'un outil, audit SEO mensuel.</li>
+  <li><strong>Serveurs MCP</strong> : SEO Crawler, openSEO et Semrush, pour que l'assistant lise la Search Console et les audits sans copier-coller.</li>
+  <li><strong>Chromium de Playwright</strong> pour les tests Karma et les captures, sans installer Chrome.</li>
+  <li><strong>Pas de CI de vérification</strong> : <code>npm test</code>, <code>npm run check</code> et <code>npm run build</code> se lancent en local avant chaque push.</li>
+</ul>
+
+<h2 id="comptes">Comptes à créer</h2>
+<p>Un nouveau site demande neuf comptes, tous gratuits sauf le nom de domaine ; un backend ajoute Render, et une application Android le compte Google Play, à 25 dollars une seule fois.</p>
+<div class="tableau"><table>
+  <thead><tr><th>Compte</th><th>Prix</th><th>Pour quoi</th></tr></thead>
+  <tbody>
+    <tr><td>Registraire de domaine</td><td class="prix">environ 10 € par an</td><td>Le nom de domaine (<code>.fr</code>, <code>.com</code>).</td></tr>
+    <tr><td>Cloudflare</td><td class="prix">Gratuit</td><td>DNS, HTTPS, hébergement, Workers.</td></tr>
+    <tr><td>GitHub</td><td class="prix">Gratuit</td><td>Code, déploiement automatique, Dependabot.</td></tr>
+    <tr><td>Google Search Console</td><td class="prix">Gratuit</td><td>Propriété de domaine, vérifiée par un enregistrement DNS TXT.</td></tr>
+    <tr><td>Bing Webmaster Tools</td><td class="prix">Gratuit</td><td>Import depuis la Search Console.</td></tr>
+    <tr><td>Google Analytics 4</td><td class="prix">Gratuit</td><td>Une propriété par site.</td></tr>
+    <tr><td>Google Tag Manager</td><td class="prix">Gratuit</td><td>Un conteneur par site.</td></tr>
+    <tr><td>Google AdSense</td><td class="prix">Gratuit</td><td>Validation du site, CMP de consentement, <code>ads.txt</code>.</td></tr>
+    <tr><td>Ahrefs Web Analytics</td><td class="prix">Gratuit</td><td>Comptage sans cookie.</td></tr>
+    <tr><td>Render</td><td class="prix">Gratuit</td><td>Seulement s'il y a un backend.</td></tr>
+    <tr><td>Google Play Console</td><td class="prix">25 $ une fois</td><td>Seulement pour une application Android ; vérification d'identité.</td></tr>
+  </tbody>
+</table></div>
+
+<h2 id="checklist">Avant la mise en ligne</h2>
+<p>Un site part en ligne quand les dix points suivants sont cochés.</p>
+<ul class="liste-cases">
+  <li>http redirige vers https et <code>www</code> vers le domaine nu, en 301 ; les robots d'IA ne sont pas bloqués.</li>
+  <li><code>robots.txt</code>, sitemap et <code>llms.txt</code> en ligne ; sitemap déclaré dans la Search Console et dans Bing.</li>
+  <li>Un auteur réel : bandeau, page À propos, JSON-LD <code>Person</code> et <code>Organization</code>.</li>
+  <li>Titre et description uniques, un seul <code>h1</code>, fil d'Ariane et canonique sur chaque page.</li>
+  <li>Une source visible pour chaque fait chiffré, des dates de mise à jour vraies.</li>
+  <li>Des titres en question suivis de leur réponse, des tableaux pour les chiffres.</li>
+  <li>Mesure en place avec consentement refusé par défaut ; pages légales publiées.</li>
+  <li>Un audit d'accessibilité (axe, clair et sombre, mobile et bureau) et un passage au clavier.</li>
+  <li>IndexNow envoyé après le premier déploiement, puis à chaque déploiement qui change des pages.</li>
+  <li>Une routine mensuelle notée : Search Console, pages non indexées, visites des assistants, mentions extérieures.</li>
+</ul>
+
+<h3>Lancer un nouveau projet, dans l'ordre</h3>
+<ol class="etapes">
+  <li>Acheter le domaine et le confier au DNS de Cloudflare.</li>
+  <li>Créer le dépôt GitHub et le projet Astro (contenu) ou Angular prérendu (outil riche).</li>
+  <li>Brancher Workers Builds sur le dépôt ; régler HTTPS et la redirection du <code>www</code>.</li>
+  <li>Vérifier la propriété de domaine dans la Search Console, puis importer le site dans Bing.</li>
+  <li>Poser GTM et GA4 avec le consentement refusé par défaut, et le comptage Ahrefs.</li>
+  <li>Écrire les premières pages selon la règle de la réponse d'abord, avec leurs sources.</li>
+  <li>Passer la liste ci-dessus, déployer, envoyer IndexNow.</li>
+  <li>Demander AdSense quand le site a assez de contenu original.</li>
+  <li>Pour une application : Capacitor, clé d'envoi, test fermé de 14 jours, puis publication.</li>
+</ol>
+</main>
+
+<footer>
+  <p>Lorenzo GEANO, ingénieur informatique. <a href="/">Retour au CV</a> · <a href="https://x.com/LorenzoGDev" rel="noopener noreferrer">X</a></p>
+</footer>
+
+</div>
+</body>
+</html>
