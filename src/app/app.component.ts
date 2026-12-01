@@ -45,6 +45,7 @@ export class AppComponent {
 
   liens = [
     { libelle: 'LinkedIn', url: 'https://www.linkedin.com/in/lorenzo-g-45b1a3211/', icone: 'lien' },
+    { libelle: 'X (Twitter)', url: 'https://x.com/LorenzoGDev', icone: 'lien' },
     { libelle: 'GitHub', url: 'https://github.com/lecouze13', logo: 'github' }
   ];
 
