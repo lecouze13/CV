@@ -198,7 +198,7 @@ export class AppComponent {
       organisation: 'Projet personnel',
       periode: 'Octobre 2026 - Présent',
       description:
-        "Site gratuit d'entraînement au calcul mental, du CP à la Terminale : jeu chronométré, équations, 94 astuces expliquées, test de niveau avec notes de type Elo, défi du jour, jeux de mémoire, mode classe et fiches imprimables avec corrigé. Pages statiques, application installable utilisable hors ligne, progression gardée dans le navigateur sans inscription. Moteur de génération couvert par plus de 2 900 tests unitaires et par des tests de bout en bout.",
+        "Site gratuit d'entraînement au calcul mental, du CP à la Terminale : jeu chronométré, équations, 94 astuces expliquées, test de niveau avec notes de type Elo, défi du jour, jeux de mémoire, mode classe et fiches imprimables avec corrigé, et une application Android en préparation. Pages statiques, application installable utilisable hors ligne, progression gardée dans le navigateur sans inscription. Moteur de génération couvert par plus de 2 900 tests unitaires et par des tests de bout en bout.",
       technologies: ['Astro', 'Preact', 'TypeScript', 'Tailwind CSS', 'Vitest', 'Playwright', 'Cloudflare'],
       lien: 'https://calculerdetete.fr',
       libelleLien: 'calculerdetete.fr'
@@ -208,20 +208,18 @@ export class AppComponent {
       organisation: 'Projet personnel',
       periode: 'Octobre 2026 - Présent',
       description:
-        "Site gratuit qui indique quoi semer, planter et récolter chaque mois selon quatre zones climatiques : plus de 300 pages, une soixantaine de fiches de légumes, une vingtaine de fiches d'arbres fruitiers, des tutoriels, un planificateur de planches. Les dates de chaque zone se déduisent d'un calendrier de référence par des règles de décalage testées ; les fiches citent leurs sources. Sitemap régénéré à chaque build avec la date de dernière modification de chaque page, build qui échoue si une page indexable manque.",
+        "Site gratuit qui indique quoi semer, planter et récolter chaque mois selon quatre zones climatiques : plus de 500 pages, une soixantaine de fiches de légumes, une vingtaine de fiches d'arbres fruitiers, des tutoriels, un planificateur de planches, et une application Android en cinq langues en préparation. Les dates de chaque zone se déduisent d'un calendrier de référence par des règles de décalage testées ; les fiches citent leurs sources. Sitemap régénéré à chaque build avec la date de dernière modification de chaque page, build qui échoue si une page indexable manque.",
       technologies: ['Astro', 'TypeScript', 'Tailwind CSS', 'Vitest', 'Cloudflare Workers', 'SEO technique'],
       lien: 'https://quoisemer.fr',
       libelleLien: 'quoisemer.fr'
     },
     {
-      poste: 'Application de partage de recettes',
+      poste: 'SEO Crawler : logiciel d’audit SEO',
       organisation: 'Projet personnel',
-      periode: '2024',
+      periode: 'Novembre 2026 - Présent',
       description:
-        "Plateforme de partage de recettes de cuisine : recommandations personnalisées par IA (analyse des notes et des favoris), recherche intelligente par critères (ingrédients, régime alimentaire, pays d'origine) avec l'API Gemini, authentification JWT, notes et favoris. Interface responsive.",
-      technologies: ['Angular', 'Spring Boot', 'MySQL', 'JWT', 'API Gemini'],
-      lien: 'https://github.com/lecouze13/Recette',
-      libelleLien: 'Code source sur GitHub'
+        "Logiciel de bureau (Linux et Windows) qui explore un site comme un moteur de recherche et en fait l'audit : maillage interne, balises, indexation, sitemap, robots.txt, temps de réponse, plus de 120 règles personnalisables. Il croise le crawl avec Google Search Console (trafic par page et par famille d'URL, inspection d'URL, délai d'indexation, cannibalisation, titres qui ne reprennent pas la requête principale) et se pilote depuis un assistant IA par un serveur MCP. Aucune donnée ne quitte l'ordinateur.",
+      technologies: ['Electron', 'Angular 22', 'Node.js', 'API Search Console', 'OAuth 2.0', 'MCP']
     }
   ];
 
