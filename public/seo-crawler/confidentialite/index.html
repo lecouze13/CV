@@ -41,23 +41,25 @@
   <ul>
     <li><strong>Les pages des sites que tu explores.</strong> Le contenu public de ces pages est lu par ton ordinateur pour produire le rapport. Les rapports restent dans le dossier de données de l'application.</li>
     <li><strong>Tes données Google Search Console, seulement si tu te connectes.</strong> Avec « Se connecter avec Google », l'application demande l'accès en lecture seule (étendue <code>webmasters.readonly</code>) pour lire les clics, impressions, positions et requêtes des sites de ton compte, et l'état d'indexation des pages que tu inspectes. Elle ne peut rien modifier dans ta Search Console.</li>
+    <li><strong>Tes revenus AdSense, seulement si tu te connectes à AdSense.</strong> Avec « Se connecter à AdSense » (Réglages), l'application demande l'accès en lecture seule (étendue <code>adsense.readonly</code>) pour lire les revenus estimés, pages vues, clics et RPM de ton compte AdSense, par jour, site, pays, appareil et bloc publicitaire. Elle ne peut rien modifier dans ton compte AdSense. Ce jeton est distinct de celui de Search Console.</li>
   </ul>
 
   <h2>Ce que l'application fait de ces données</h2>
   <p>Elle les affiche dans l'application, les rattache aux pages explorées (colonnes clics et impressions, classement des problèmes) et les garde dans le dossier de données de ton ordinateur. Elles ne sont ni envoyées à l'éditeur, ni vendues, ni transmises à un tiers, ni utilisées pour de la publicité ou pour entraîner des modèles. Si tu actives la connexion à Claude Code (MCP), c'est ton propre assistant, sur ton ordinateur, qui lit ces rapports : le serveur écoute seulement sur ton ordinateur et exige un jeton.</p>
 
   <h2>Où est gardé le jeton Google</h2>
-  <p>Le jeton d'accès est enregistré dans le dossier de données de l'application, dans un fichier lisible par toi seul. Il ne permet que la lecture seule décrite plus haut.</p>
+  <p>Les jetons d'accès (Search Console et AdSense) sont enregistrés dans le dossier de données de l'application, dans des fichiers lisibles par toi seul. Ils ne permettent que la lecture seule décrite plus haut.</p>
 
   <h2>Te déconnecter et tout effacer</h2>
   <ul>
     <li>« Se déconnecter de Google » (Réglages, Search Console) efface le jeton et retire l'autorisation chez Google.</li>
+    <li>« Se déconnecter d'AdSense » (Réglages, AdSense et vitesse) efface le jeton AdSense et retire l'autorisation chez Google.</li>
     <li>Tu peux aussi retirer l'accès sur <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a>.</li>
     <li>Désinstaller l'application et supprimer son dossier de données efface tout le reste.</li>
   </ul>
 
   <h2>Connexions réseau</h2>
-  <p>L'application contacte seulement : les sites que tu lui demandes d'explorer ; les serveurs de Google (connexion et API Search Console) si tu te connectes ; GitHub pour chercher une nouvelle version (désactivable dans les réglages) ; le service IndexNow (api.indexnow.org), seulement quand tu cliques sur un bouton d'envoi IndexNow, avec les adresses de tes pages et la clé de ton site. Elle n'envoie aucun compteur d'usage ni rapport d'erreur.</p>
+  <p>L'application contacte seulement : les sites que tu lui demandes d'explorer ; les serveurs de Google (connexion, API Search Console et API AdSense) si tu te connectes ; les serveurs de Google PageSpeed Insights, seulement quand tu mesures la vitesse d'une page, avec l'adresse de cette page ; le registre RDAP de l'extension de ton domaine (fiche du domaine), avec le nom de domaine ; le serveur de ton propre site, pour lire son certificat TLS ; GitHub pour chercher une nouvelle version (désactivable dans les réglages) ; le service IndexNow (api.indexnow.org), seulement quand tu cliques sur un bouton d'envoi IndexNow, avec les adresses de tes pages et la clé de ton site. Elle n'envoie aucun compteur d'usage ni rapport d'erreur.</p>
 
   <h2>Conformité aux règles de Google</h2>
   <p>L'utilisation et le transfert à toute autre application des informations reçues des API de Google respectent la <a href="https://developers.google.com/terms/api-services-user-data-policy">Politique relative aux données utilisateur des services API de Google</a>, y compris les exigences d'utilisation limitée.</p>
