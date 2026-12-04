@@ -8,7 +8,7 @@ Les icônes d'interface sont des tracés SVG dans `src/app/icones.ts` ; les logo
 
 ```bash
 npm start        # :4200
-npm run build    # dist/
+npm run build    # dist/ ; index.html contient tout le CV (prérendu : outputMode static, src/main.server.ts), hébergement statique
 npx ng test --watch=false --browsers=ChromeHeadless   # 9 tests ; sans Chrome : CHROME_BIN=/chemin/vers/chromium
 node scripts/generer-logos.mjs   # régénère src/app/logos.ts
 ```

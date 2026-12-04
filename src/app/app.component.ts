@@ -218,7 +218,7 @@ export class AppComponent {
       organisation: 'Projet personnel',
       periode: 'Novembre 2026 - Présent',
       description:
-        "Logiciel de bureau (Linux et Windows) qui explore un site comme un moteur de recherche et en fait l'audit : maillage interne, balises, indexation, sitemap, robots.txt, temps de réponse, plus de 120 règles personnalisables. Il croise le crawl avec Google Search Console (trafic par page et par famille d'URL, inspection d'URL, délai d'indexation, cannibalisation, titres qui ne reprennent pas la requête principale) et se pilote depuis un assistant IA par un serveur MCP. Aucune donnée ne quitte l'ordinateur.",
+        "Logiciel de bureau (Linux et Windows) qui explore un site comme un moteur de recherche et en fait l'audit : maillage interne, balises, indexation, sitemap, robots.txt, temps de réponse, 78 règles personnalisables. Il croise le crawl avec Google Search Console (trafic par page et par famille d'URL, inspection d'URL, délai d'indexation, cannibalisation, titres qui ne reprennent pas la requête principale) et se pilote depuis un assistant IA par un serveur MCP. Aucune donnée ne quitte l'ordinateur.",
       technologies: ['Electron', 'Angular 22', 'Node.js', 'API Search Console', 'OAuth 2.0', 'MCP']
     }
   ];
