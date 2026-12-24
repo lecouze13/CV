@@ -177,12 +177,14 @@
               <ul class="pastilles petit">
                 @for (t of p.technologies; track t) { <li class="pastille">{{ t }}</li> }
               </ul>
-              @if (p.lien) {
+              @if (p.liens) {
                 <p class="projet-lien">
-                  <a [href]="p.lien" target="_blank" rel="noopener noreferrer">
-                    {{ p.libelleLien }}
-                    <svg class="ico ico-petit" viewBox="0 0 24 24" aria-hidden="true" focusable="false">@for (d of icones['externe']; track d) { <path [attr.d]="d" /> }</svg>
-                  </a>
+                  @for (l of p.liens; track l.url) {
+                    <a [href]="l.url" target="_blank" rel="noopener noreferrer">
+                      {{ l.libelle }}
+                      <svg class="ico ico-petit" viewBox="0 0 24 24" aria-hidden="true" focusable="false">@for (d of icones['externe']; track d) { <path [attr.d]="d" /> }</svg>
+                    </a>
+                  }
                 </p>
               }
             </li>

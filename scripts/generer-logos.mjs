@@ -25,6 +25,7 @@ const LOGOS = {
   primeng: 'primeng',
   chartjs: 'chartdotjs',
   electron: 'electron',
+  capacitor: 'capacitor',
   jquery: 'jquery',
   node: 'nodedotjs',
   express: 'express',

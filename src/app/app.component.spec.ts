@@ -61,9 +61,9 @@ describe('AppComponent', () => {
     expect(page.textContent).toContain('1204107');
   });
 
-  it('liste les quatre sites personnels de l’éditeur, avec leur adresse', () => {
-    const adresses = composant.projets.map((p) => p.lien).filter(Boolean);
-    for (const h of ['simulateurfinance.fr', 'mnemoz.com', 'calculerdetete.fr', 'quoisemer.fr']) expect(adresses.some((a) => a?.includes(h))).withContext(h).toBe(true);
+  it('liste les sites et les applications Android de l’éditeur, avec leur adresse', () => {
+    const adresses = composant.projets.flatMap((p) => p.liens ?? []).map((l) => l.url);
+    for (const h of ['simulateurfinance.fr', 'mnemoz.com', 'calculerdetete.fr', 'quoisemer.fr', 'financelevels.com', 'id=com.calculerdetete.app', 'id=fr.quoisemer.app', 'id=com.financelevels']) expect(adresses.some((a) => a.includes(h))).withContext(h).toBe(true);
   });
 
   it("n'expose ni numéro de téléphone ni date de naissance", () => {
